@@ -1,0 +1,186 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+}
+
+.header {
+  background: #182848;
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.header a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: white;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #182848;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 20px auto;
+  line-height: 1.7;
+}
+
+button {
+  background: #2457c5;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #183f96;
+}
+
+.section {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+}
+
+.section li {
+  margin: 12px 0;
+}
+.section h2 {
+  color: #182848;
+  text-align: center;
+}
+
+.section p {
+  text-align: center;
+}
+
+/* Registration and Login Pages */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6fb;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: #182848;
+}
+
+.auth-card p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.auth-card label {
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+.auth-card input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.auth-card button {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.auth-card a {
+  color: #2457c5;
+  text-decoration: none;
+}
+
+/* Dashboard Page */
+
+.dashboard {
+  min-height: 100vh;
+  background: #f4f6fb;
+}
+
+.dashboard-content {
+  padding: 40px;
+}
+
+.dashboard-content h1 {
+  color: #182848;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.dashboard-card h2 {
+  color: #182848;
+}
+
+@media (max-width: 600px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+}
