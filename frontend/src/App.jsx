@@ -1,12 +1,12 @@
 
+
 import {
   BrowserRouter,
   Routes,
-  Route
+  Route,
+  Navigate
 } from 'react-router-dom';
 
-import Home from './pages/Home';
-import Register from './pages/Register';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 
@@ -15,19 +15,17 @@ import './App.css';
 function App() {
   return (
     <BrowserRouter>
-
       <Routes>
 
-        <Route path="/" element={<Home />} />
-
-        <Route path="/register" element={<Register />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
 
         <Route path="/login" element={<Login />} />
 
         <Route path="/dashboard" element={<Dashboard />} />
 
-      </Routes>
+        <Route path="*" element={<Navigate to="/login" replace />} />
 
+      </Routes>
     </BrowserRouter>
   );
 }
