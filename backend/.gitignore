@@ -1,33 +1,41 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Node.js
+node_modules/
+frontend/node_modules/
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
+# Java / Maven
+backend/target/
+*.class
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+ai-service/.venv/
+ai-service/venv/
 
-### VS Code ###
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Uploaded meeting recordings and generated files
+backend/uploads/
+uploads/
+
+# Python temporary files
+.pytest_cache/
+.mypy_cache/
+
+# IDE files
 .vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

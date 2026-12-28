@@ -1,0 +1,5 @@
+
+USE meeting_management;
+
+ALTER TABLE users
+ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'USER';

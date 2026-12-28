@@ -1,7 +1,10 @@
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Dashboard() {
+  const navigate = useNavigate();
+
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
@@ -31,20 +34,28 @@ function Dashboard() {
         'http://localhost:8080/api/meetings/upload',
         {
           method: 'POST',
-          body: formData,
+          credentials: 'include',
+          body: formData
         }
       );
 
       const resultText = await response.text();
 
+      if (response.status === 401 || response.status === 403) {
+        throw new Error(
+          'Admin session expired or upload permission denied. Please log in again.'
+        );
+      }
+
       if (!response.ok) {
-        throw new Error(resultText || 'Meeting upload failed.');
+        throw new Error(
+          resultText || 'Meeting upload failed.'
+        );
       }
 
       setMessage('Meeting uploaded successfully!');
       setSelectedFile(null);
 
-      // Reset the file input
       document.getElementById('meetingFile').value = '';
 
     } catch (error) {
@@ -54,16 +65,34 @@ function Dashboard() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch(
+        'http://localhost:8080/api/auth/logout',
+        {
+          method: 'POST',
+          credentials: 'include'
+        }
+      );
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+
+    localStorage.removeItem('adminLoggedIn');
+    navigate('/');
+  };
+
   return (
     <div className="dashboard">
 
-      {/* Header */}
       <header className="header">
         <h2>MeetingAI Dashboard</h2>
-        <Link to="/">Logout</Link>
+
+        <button onClick={handleLogout}>
+          Logout
+        </button>
       </header>
 
-      {/* Main Content */}
       <main className="dashboard-content">
 
         <h1>Welcome to MeetingAI!</h1>
@@ -73,10 +102,8 @@ function Dashboard() {
           and tasks from one place.
         </p>
 
-        {/* Dashboard Cards */}
         <div className="dashboard-cards">
 
-          {/* Upload Meeting */}
           <div className="dashboard-card">
 
             <h2>Upload Meeting</h2>
@@ -113,37 +140,19 @@ function Dashboard() {
 
           </div>
 
-          {/* Meeting Summaries */}
           <div className="dashboard-card">
-
             <h2>Meeting Summaries</h2>
-
-            <p>
-              View your meeting summaries.
-            </p>
-
+            <p>View your meeting summaries.</p>
           </div>
 
-          {/* Manage Tasks */}
           <div className="dashboard-card">
-
             <h2>Manage Tasks</h2>
-
-            <p>
-              View tasks, bugs and deadlines.
-            </p>
-
+            <p>View tasks, bugs and deadlines.</p>
           </div>
 
-          {/* GitHub Issues */}
           <div className="dashboard-card">
-
             <h2>GitHub Issues</h2>
-
-            <p>
-              Track your software development issues.
-            </p>
-
+            <p>Track your software development issues.</p>
           </div>
 
         </div>

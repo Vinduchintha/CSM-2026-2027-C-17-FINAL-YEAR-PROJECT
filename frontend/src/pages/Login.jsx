@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -8,22 +9,44 @@ function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault();
     setError('');
+    setLoading(true);
 
-    const ADMIN_EMAIL = 'testuser@gmail.com';
-    const ADMIN_PASSWORD = 'Test@123456';
+    try {
+      const response = await fetch(
+        'http://localhost:8080/api/auth/admin-login',
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            password: password
+          })
+        }
+      );
 
-    if (
-      email.trim().toLowerCase() === ADMIN_EMAIL &&
-      password === ADMIN_PASSWORD
-    ) {
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || 'Invalid admin credentials.'
+        );
+      }
+
       localStorage.setItem('adminLoggedIn', 'true');
       navigate('/dashboard');
-    } else {
-      setError('Invalid email or password.');
+
+    } catch (error) {
+      setError(error.message || 'Unable to connect to backend.');
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -61,7 +84,9 @@ function Login() {
               type="button"
               className="eye-button"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={
+                showPassword ? 'Hide password' : 'Show password'
+              }
             >
               {showPassword ? '🙈' : '👁'}
             </button>
@@ -71,8 +96,8 @@ function Login() {
             <p style={{ color: 'red' }}>{error}</p>
           )}
 
-          <button type="submit">
-            Login as Admin
+          <button type="submit" disabled={loading}>
+            {loading ? 'Logging in...' : 'Login as Admin'}
           </button>
 
         </form>
